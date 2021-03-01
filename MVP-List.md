@@ -32,4 +32,5 @@
 * Logged in users can view their previous likes.
 * Logged in users can bookmark different stories to easily view later.
 * Logged in users can report offensive stories.
+* All users can search for stories
 
