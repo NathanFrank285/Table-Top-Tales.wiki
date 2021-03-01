@@ -30,4 +30,6 @@
 ## 8. Bonuses
 * Logged in users can follow and unfollow different genres.
 * Logged in users can view their previous likes.
-* Logged in users can bookmark
+* Logged in users can bookmark different stories to easily view later.
+* Logged in users can report offensive stories.
+
