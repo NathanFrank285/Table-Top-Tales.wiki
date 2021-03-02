@@ -1,4 +1,5 @@
 # Users
+
 ## Sign Up
 * As an unregistered and unauthorized user, I want to be able to sign up for the website via a sign-up form.
   * When I'm on the /signup page:
@@ -27,3 +28,11 @@
   * While on any page of the site:
     * I can log out of my account and be redirected to a page displaying recent Stories.
       * So that I can easily log out to keep my information secure.
+
+# Stories
+
+# Comments
+
+# Follows/Feed
+
+# Likes
