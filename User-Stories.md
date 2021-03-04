@@ -39,26 +39,20 @@
     * I can be redirected to log in
       * So I can either sign in or create an account
 
-## Edit stories
+## Edit and Delete stories
 * As a logged in user, I want to be able to edit my own stories (and no others)
   * When I'm on the /story/:id/edit page:
     * I can edit and submit a story
-
-## Delete stories
-* As a logged in user, I want to be able to delete my own stories (and no others)
-  * When I'm on the /story/:id/delete page:
-    * I can delete a story
-      * and be redirected to my home page
+    * I can also delete my story
 
 ## Viewing stories
 * As a logged in user, I want to be able to view an unlimited amount of stories
   * When I'm on the / page:
     * I can view an unlimited amount of stories
 
-* As a logged out in user, I want to be able to view a limited amount of stories
+* As a logged out user, I want to be able to view a limited amount of stories
   * When I'm on the / page:
-    * I can view aa limited amount of stories
-
+    * I can view a limited amount of stories
 
 # Comments
 
@@ -69,7 +63,7 @@
 
 ## Creating comments
 * As a logged in user, I want to be able to create comments associated with different stories
-  * When I'm on the /stories/:id/comments
+  * When I'm on the /stories/:id
     * I want to be able to post a new comment
       * So others can read my thoughts on the story
 
@@ -98,7 +92,7 @@
 * As a logged out user, I want to be able to view a limited feed
   * When I'm on the / page:
     * I can view up to 3 stories
-*As a logged in user, I want to be able to view my personally curated feed
+* As a logged in user, I want to be able to view my personally curated feed
   * When I'm on the / page:
     * I can view all of the stories of users I follow
 
