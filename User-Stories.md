@@ -30,9 +30,88 @@
       * So that I can easily log out to keep my information secure.
 
 # Stories
+## Write Stories
+* As a logged in user, I want to be able to write stories for others to see on the website.
+  * When I'm on the /story/new page:
+    * I can write and submit a new story
+* As a logged out user, I want to be able to be redirected to the sign in/register page
+  * When I'm on the /story/new page:
+    * I can be redirected to log in
+      * So I can either sign in or create an account
+
+## Edit stories
+* As a logged in user, I want to be able to edit my own stories (and no others)
+  * When I'm on the /story/:id/edit page:
+    * I can edit and submit a story
+
+## Delete stories
+* As a logged in user, I want to be able to delete my own stories (and no others)
+  * When I'm on the /story/:id/delete page:
+    * I can delete a story
+      * and be redirected to my home page
+
+## Viewing stories
+* As a logged in user, I want to be able to view an unlimited amount of stories
+  * When I'm on the / page:
+    * I can view an unlimited amount of stories
+
+* As a logged out in user, I want to be able to view a limited amount of stories
+  * When I'm on the / page:
+    * I can view aa limited amount of stories
+
 
 # Comments
 
+## Viewing comments
+* As both a logged in and logged out user, I want to be able to view all the comments associated with the story
+  * When I'm on the /stories/:id page:
+    * I can view an unlimited amount of comments
+
+## Creating comments
+* As a logged in user, I want to be able to create comments associated with different stories
+  * When I'm on the /stories/:id/comments
+    * I want to be able to post a new comment
+      * So others can read my thoughts on the story
+
+## Edit Comments
+* As a logged in user, I want to be able to edit my own comments (and no others)
+  * When I'm on the /stories/:id/comments/:id/edit page: ((Potentially simpler)) ((/comments/:id/edit))
+    * I can edit my comments
+
+## Delete Comments
+* As a logged in user, I want to be able to delete my own comments (and no others)
+  * When I'm on the /stories/:id/comments/:id/delete page: ((Potentially simpler)) ((/comments/:id/delete))
+    * I can delete my comments
+
 # Follows/Feed
+## Following a user
+* As a logged in user, I want to be able to follow other users
+  * When I'm on the /profile/:id page:
+    * I can follow other users
+
+## Unfollowing a user
+* As a logged in user, I want to be able to unfollow other users
+  * When I'm on the /profile/:id page:
+    * I can unfollow other users
+
+## Viewing feed
+* As a logged out user, I want to be able to view a limited feed
+  * When I'm on the / page:
+    * I can view up to 3 stories
+*As a logged in user, I want to be able to view my personally curated feed
+  * When I'm on the / page:
+    * I can view all of the stories of users I follow
 
 # Likes
+
+## Liking a story
+* As a logged in user, I want to be able to like different stories
+  * When I'm on the /story/:id page:
+    * I can like a story
+      * To show that I appreciate it
+
+## Un-liking a story
+* As a logged in user, I want to be able to un-like different stories
+  * When I'm on the /story/:id page:
+    * I can un-like a story
+      * To show that I made a mistake
