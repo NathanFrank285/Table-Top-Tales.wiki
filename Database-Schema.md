@@ -9,6 +9,7 @@
 | username       | string      | not null, unique      |
 | email          | string      | not null, unique      |
 | hashedPassword | varbinary   | not null,             |
+| biography      | string      |                       |
 | avatarUrl      | string(url) |                       |
 | created_at     | datetime    | not null              |
 | updated-at     | datetime    | not null              |
