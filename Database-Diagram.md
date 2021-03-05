@@ -1,16 +1,16 @@
 ![image](https://user-images.githubusercontent.com/70776780/110047538-ea586400-7d02-11eb-9fcd-647b3639b281.png)
 
-table Users {
-  id integer [pk]
-  name string
-  username string // unique, allowNull: false
-  email string  // unique, allowNull: false
-  hashedPassword varbinary // allowNull: false
-  avatarUrl string // note: url
-  createdAt timestamp
-  updatedAt timestamp
-}
-
+table Users {<br />
+  id integer [pk]<br />
+  name string<br />
+  username string // unique, allowNull: false<br />
+  email string  // unique, allowNull: false<br />
+  hashedPassword varbinary // allowNull: false<br />
+  avatarUrl string // note: url<br />
+  createdAt timestamp<br />
+  updatedAt timestamp<br />
+}<br />
+<br />
 table Comments {
  id integer [pk]
  body text // allowNull: false
