@@ -18,7 +18,7 @@ table Comments {<br />
  > storyId integer // allowNull: false<br />
  > createdAt timestamp<br />
  > updatedAt timestamp<br />
- // filter by created at<br />
+ > // filter by created at<br />
 }<br />
 <br />
 table Stories {<br />
@@ -40,7 +40,7 @@ table Likes {<br />
   > updatedAt timestamp<br />
   > // create a constraint where either userId or storyId must exist<br />
 }
-// userid, storyId, commentId<br />
+> // userid, storyId, commentId<br />
 <br />
 table Follows {<br />
   > id integer [pk]<br />
