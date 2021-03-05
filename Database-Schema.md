@@ -5,10 +5,10 @@
 | column name    | data type   | details               |
 | -------------- | ----------- | --------------------- |
 | id             | integer     | not null, primary key |
-| name           | string      | not null,             |
+| name           | string      | not null              |
 | username       | string      | not null, unique      |
 | email          | string      | not null, unique      |
-| hashedPassword | varbinary   | not null,             |
+| hashedPassword | varbinary   | not null              |
 | biography      | string      |                       |
 | avatarUrl      | string(url) |                       |
 | created_at     | datetime    | not null              |
@@ -34,8 +34,8 @@
 | column name | data type   | details               |
 | ----------- | ----------- | --------------------- |
 | id          | integer     | not null, primary key |
-| title       | varchar(50) | not null,             |
-| body        | string      | not null,             |
+| title       | varchar(50) | not null              |
+| body        | string      | not null              |
 | picture     | string(url) |                       |
 | userId      | integer     | not null, foreign key |
 | created_at  | datetime    | not null              |
