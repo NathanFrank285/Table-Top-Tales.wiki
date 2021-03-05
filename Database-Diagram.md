@@ -1,75 +1,72 @@
-![image](https://user-images.githubusercontent.com/70776780/110047538-ea586400-7d02-11eb-9fcd-647b3639b281.png)
+# **Database Schema**
 
-```
-table Users {
-  id integer [pk]
-  name string
-  username string // unique, allowNull: false
-  email string  // unique, allowNull: false
-  hashedPassword varbinary // allowNull: false
-  avatarUrl string // note: url
-  createdAt timestamp
-  updatedAt timestamp
-}
+## `users`
 
-table Comments {
- id integer [pk]
- body text // allowNull: false
- userId integer // allowNull: false
- storyId integer // allowNull: false
- createdAt timestamp
- updatedAt timestamp
- // filter by created at
-}
-
-table Stories {
-  id integer [pk]
-  title varchar(50) // allowNull: false
-  body text // allowNull: false
-  picture string // note: url
-  userId integer // allowNull: false
-  createdAt timestamp
-  updatedAt timestamp
-}
-
-table Likes {
-  id integer [pk]
-  userId integer // allowNull: false
-  storyId integer // this or commentId null
-  commentId integer // this or storyId null
-  createdAt timestamp
-  updatedAt timestamp
-  // create a constraint where either userId or storyId must exist
-}
-// userid, storyId, commentId
-
-table Follows {
-  id integer [pk]
-  userId integer // allowNull: false
-  followerId integer // allowNull: false, cant = userId
-  createdAt timestamp
-  updatedAt timestamp
-  // set a compositeUnique constraint to avoid having multiple of the same follows
-  // userId !== followerId
-}
+| column name    | data type | details               |
+| -------------- | --------- | --------------------- |
+| id             | integer   | not null, primary key |
+| name           | string    | not null, unique      |
+| username       | string    | not null,             |
+| email          | string    | not null, unique      |
+| hashedPassword | varbinary | not null,             |
+| created_at     | datetime  | not null              |
+| updated-at     | datetime  | not null              |
 
 
+## `comments`
 
-Ref: "Follows"."userId" < "Users"."id"
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer   | not null, primary key |
+| body        | string    | not null              |
+| userId      | integer   | not null, foreign key |
+| storyId     | integer   | not null, foreign key |
+| created_at  | datetime  | not null              |
+| updated-at  | datetime  | not null              |
 
-Ref: "Users"."id" < "Follows"."followerId"
+* `userId` references `users` table
+* `storyId` references `story` table
 
+## `stories`
 
+| column name   | data type   | details               |
+| ------------- | ----------- | --------------------- |
+| id            | integer     | not null, primary key |
+| title         | varchar(50) | not null,             |
+| body          | string      | not null,             |
+| picture       | string(url) | not null,             |
+| userId        | integer     | not null, foreign key |
+| created_at    | datetime    | not null              |
+| updated-at    | datetime    | not null              |
 
-Ref: "Likes"."userId" < "Users"."id"
+* `userId` references `users` table
 
-Ref: "Likes"."storyId" < "Stories"."id"
+## `likes`
 
-Ref: "Likes"."commentId" < "Comments"."id"
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer   | not null, primary key |
+| userId      | integer   | not null, foreign key |
+| storyId     | integer   | foreign key           |
+| commentId   | integer   | foreign key           |
+| created_at  | datetime  | not null              |
+| updated-at  | datetime  | not null              |
+|             |           |                       |
 
-Ref: "Users"."id" < "Stories"."userId"
+* `userId` references `users` table
+* `storyId` references `stories` table
+* `commentId` references `comments` table
 
-Ref: "Users"."id" < "Comments"."userId"
+## `follows`
 
-Ref: "Stories"."id" < "Comments"."storyId"
-```
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer   | not null, primary key |
+| userId      | integer   | not null, foreign key |
+| followerId  | integer   | not null, foreign key |
+| created_at  | datetime  | not null              |
+| updated-at  | datetime  | not null              |
+
+* `userId` references `users` table
+* `followerId` references `users` table
+* `userId` cannot equal `followerId`
