@@ -1,56 +1,56 @@
 ![image](https://user-images.githubusercontent.com/70776780/110047538-ea586400-7d02-11eb-9fcd-647b3639b281.png)
 
 table Users {<br />
-  id integer [pk]<br />
-  name string<br />
-  username string // unique, allowNull: false<br />
-  email string  // unique, allowNull: false<br />
-  hashedPassword varbinary // allowNull: false<br />
-  avatarUrl string // note: url<br />
-  createdAt timestamp<br />
-  updatedAt timestamp<br />
+ > id integer [pk]<br />
+ > name string<br />
+ > username string // unique, allowNull: false<br />
+ > email string  // unique, allowNull: false<br />
+ > hashedPassword varbinary // allowNull: false<br />
+ > avatarUrl string // note: url<br />
+ > createdAt timestamp<br />
+ > updatedAt timestamp<br />
+}<br />
+<br />   
+table Comments {<br />
+ > `id integer [pk]<br />
+ > body text // allowNull: false<br />
+ > userId integer // allowNull: false<br />
+ > storyId integer // allowNull: false<br />
+ > createdAt timestamp<br />
+ > updatedAt timestamp<br />
+ // filter by created at<br />
 }<br />
 <br />
-table Comments {
- id integer [pk]
- body text // allowNull: false
- userId integer // allowNull: false
- storyId integer // allowNull: false
- createdAt timestamp
- updatedAt timestamp
- // filter by created at
-}
+table Stories {<br />
+  > id integer [pk]<br />
+  > title varchar(50) // allowNull: false<br />
+  > body text // allowNull: false<br />
+  > picture string // note: url<br />
+  > userId integer // allowNull: false<br />
+  > createdAt timestamp<br />
+  > updatedAt timestamp<br />
+}<br />
 
-table Stories {
-  id integer [pk]
-  title varchar(50) // allowNull: false
-  body text // allowNull: false
-  picture string // note: url
-  userId integer // allowNull: false
-  createdAt timestamp
-  updatedAt timestamp
+table Likes {<br />
+  > id integer [pk]<br />
+  > userId integer // allowNull: false<br />
+  > storyId integer // this or commentId null<br />
+  > commentId integer // this or storyId null<br />
+  > createdAt timestamp<br />
+  > updatedAt timestamp<br />
+  > // create a constraint where either userId or storyId must exist<br />
 }
-
-table Likes {
-  id integer [pk]
-  userId integer // allowNull: false
-  storyId integer // this or commentId null
-  commentId integer // this or storyId null
-  createdAt timestamp
-  updatedAt timestamp
-  // create a constraint where either userId or storyId must exist
-}
-// userid, storyId, commentId
-
-table Follows {
-  id integer [pk]
-  userId integer // allowNull: false
-  followerId integer // allowNull: false, cant = userId
-  createdAt timestamp
-  updatedAt timestamp
-  // set a compositeUnique constraint to avoid having multiple of the same follows
-  // userId !== followerId
-}
+// userid, storyId, commentId<br />
+<br />
+table Follows {<br />
+  > id integer [pk]<br />
+  > userId integer // allowNull: false<br />
+  > followerId integer // allowNull: false, cant = userId<br />
+  > createdAt timestamp<br />
+  > updatedAt timestamp<br />
+  > // set a compositeUnique constraint to avoid having multiple of the same follows<br />
+  > // userId !== followerId<br />
+}<br />
 
 
 
