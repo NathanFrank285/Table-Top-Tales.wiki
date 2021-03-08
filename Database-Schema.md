@@ -20,7 +20,7 @@
 | column name | data type | details               |
 | ----------- | --------- | --------------------- |
 | id          | integer   | not null, primary key |
-| body        | string    | not null              |
+| body        | text      | not null              |
 | userId      | integer   | not null, foreign key |
 | storyId     | integer   | not null, foreign key |
 | created_at  | datetime  | not null              |
