@@ -49,16 +49,15 @@
 | ----------- | --------- | ----------------------------------- |
 | id          | integer   | not null, primary key               |
 | userId      | integer   | not null, foreign key               |
-| storyId     | integer   | foreign key, this or commentId null |
-| commentId   | integer   | foreign key, this or storyId null   |
+| likeableId  | integer   |                                     |
+| likeableType| string    |                                     |
 | created_at  | datetime  | not null                            |
 | updated-at  | datetime  | not null                            |
 |             |           |                                     |
 
+* composite unique with likeableType, likeableId, and userId
 * `userId` references `users` table
-* `storyId` references `stories` table
-* `commentId` references `comments` table
-* `commentId` or `storyId` null, but not both
+
 
 ## `follows`
 
