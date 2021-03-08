@@ -5,7 +5,7 @@
 | column name    | data type   | details               |
 | -------------- | ----------- | --------------------- |
 | id             | integer     | not null, primary key |
-| name           | string      | not null              |
+| name           | string      |                       |
 | username       | string      | not null, unique      |
 | email          | string      | not null, unique      |
 | hashedPassword | varbinary   | not null              |
