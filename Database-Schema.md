@@ -10,7 +10,7 @@
 | email          | string      | not null, unique      |
 | hashedPassword | varbinary   | not null              |
 | biography      | string      |                       |
-| avatarUrl      | string(url) |                       |
+| avatarUrl      | text. (url) |                       |
 | created_at     | datetime    | not null              |
 | updated-at     | datetime    | not null              |
 
@@ -36,7 +36,7 @@
 | id          | integer     | not null, primary key |
 | title       | varchar(50) | not null              |
 | body        | string      | not null              |
-| picture     | string(url) |                       |
+| picture     | text(url)   |                       |
 | userId      | integer     | not null, foreign key |
 | created_at  | datetime    | not null              |
 | updated-at  | datetime    | not null              |
