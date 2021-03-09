@@ -36,6 +36,7 @@
 | id          | integer     | not null, primary key |
 | title       | varchar(50) | not null              |
 | body        | string      | not null              |
+| hook        | varchar(50) | not null              |
 | picture     | text(url)   |                       |
 | userId      | integer     | not null, foreign key |
 | created_at  | datetime    | not null              |
