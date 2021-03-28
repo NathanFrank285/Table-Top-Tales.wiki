@@ -28,9 +28,9 @@
 
 ## 7. Production README
 ## 8. Bonuses
-* Logged in users can follow and unfollow different genres.
-* Logged in users can view their previous likes.
-* Logged in users can bookmark different stories to easily view later.
-* Logged in users can report offensive stories.
-* All users can search for stories
+* All users can utilize a search bar for finding specific questions and answers.
+* Logged in users can reply to comments.
+* All users can choose to order questions by oldest, newest, most popular and least popular.
+* Logged in users can report offensive questions.
+* Logged in users can follow other users.
 
